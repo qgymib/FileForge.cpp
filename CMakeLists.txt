@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.25)
 
 project(FileForge VERSION 0.0.1 LANGUAGES CXX)
 
+include(CTest)
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -34,3 +36,7 @@ install(CODE "
     set(QT_DEPLOY_PLUGINS_DIR \"${CMAKE_INSTALL_BINDIR}/plugins\")
 ")
 install(SCRIPT ${deploy_script})
+
+if(BUILD_TESTING)
+    add_subdirectory(test)
+endif()
