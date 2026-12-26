@@ -1,0 +1,33 @@
+# ===== Commit Message Template =====
+# Enable with: git config commit.template .gitmessage
+#
+# Format:
+#   <type>(<scope>): <subject>
+#
+#   <body: what and why, wrapped at 72 chars>
+#
+#   <footer: e.g. Refs: #123, BREAKING CHANGE: ...>
+#
+# Type (required, one of):
+#   feat      A new feature
+#   fix       A bug fix
+#   docs      Documentation only changes
+#   style     Code style changes (formatting, no logic change)
+#   refactor  A code change that neither fixes a bug nor adds a feature
+#   perf      A code change that improves performance
+#   test      Adding or correcting tests
+#   build     Changes to the build system or dependencies (CMake, vcpkg)
+#   ci        Changes to CI configuration
+#   chore     Other changes that don't modify src or test files
+#   revert    Reverts a previous commit
+#
+# Scope (optional): area affected, e.g. ui, core, fs, build, docs
+#
+# Rules:
+#   - Subject: imperative mood, <= 72 chars, no trailing period
+#   - Separate subject from body with a blank line
+#   - Body: explain what and why (not how), wrap at 72 chars
+#   - Footer: reference issues with "Refs: #123"; breaking changes
+#     start with "BREAKING CHANGE:"
+
+# <type>(<scope>): <subject>
