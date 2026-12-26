@@ -1,0 +1,15 @@
+# clang-format configuration for FileForge.
+#
+# The base style is LLVM, calibrated to the repository's existing brace
+# placement: opening braces for functions, control statements, classes and
+# namespaces live on their own line (Allman style), indentation is 4 spaces.
+BasedOnStyle: LLVM
+
+Language: Cpp
+
+Standard: c++20
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+
+ColumnLimit: 100

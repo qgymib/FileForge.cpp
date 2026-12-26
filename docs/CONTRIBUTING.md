@@ -17,3 +17,30 @@ git config commit.template .gitmessage
 ```
 
 After this, `git commit` (without `-m`) will preload the template into your editor.
+
+## Code Formatting and Linting
+
+The repository keeps C++ formatting and static analysis consistent with two tools:
+
+- [clang-format](https://clang.llvm.org/docs/ClangFormat.html) for formatting, configured by `.clang-format`.
+- [clang-tidy](https://clang.llvm.org/extra/clang-tidy/) for linting, configured by `.clang-tidy`.
+
+Both tools are provided with LLVM or the "C++ Clang tools for Windows" component of Visual Studio. If they are not on your `PATH`, set the `CLANG_FORMAT` and `CLANG_TIDY` environment variables to their full paths.
+
+### Running the Checks
+
+Formatting and linting are run directly from the helper scripts:
+
+```bash
+python tools/format.py            # rewrite sources in place
+python tools/format.py --check    # verify formatting, read-only
+python tools/lint.py              # run clang-tidy
+```
+
+The lint script requires `build/compile_commands.json`, which is produced by a CMake configure step with `CMAKE_EXPORT_COMPILE_COMMANDS` enabled:
+
+```bash
+cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+```
+
+Pass file or directory paths as positional arguments to limit the scope of either script. Exit codes are `0` for clean, `1` for violations, `2` for invalid arguments, and `3` when the required tool or compile database is unavailable.
