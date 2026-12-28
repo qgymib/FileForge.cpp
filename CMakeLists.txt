@@ -40,6 +40,20 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
     WIN32_EXECUTABLE ON
     MACOSX_BUNDLE ON
 )
+# Make the build-tree executable runnable as-is: generate a qt.conf next to
+# it (build/<CONFIG>/) pointing Qt at the installed Qt6 prefix so plugins
+# (platforms/qwindows*.dll etc.) can be located. Build-tree-only helper file;
+# never installed, so install output stays untouched.
+# Qt6_DIR points at <prefix>/share/Qt6; vcpkg keeps release plugins under
+# <prefix>/Qt6 and debug plugins under <prefix>/debug/Qt6, so the prefix is
+# selected per configuration.
+cmake_path(GET Qt6_DIR PARENT_PATH _qt_root)
+cmake_path(GET _qt_root PARENT_PATH _qt_root)
+file(GENERATE
+    OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/$<CONFIG>/qt.conf"
+    CONTENT "[Paths]\nPrefix=$<IF:$<CONFIG:Debug>,${_qt_root}/debug/Qt6,${_qt_root}/Qt6>\n"
+)
+
 install(TARGETS ${PROJECT_NAME}
     BUNDLE DESTINATION .
     LIBRARY DESTINATION .
