@@ -26,7 +26,11 @@ set_target_properties(FileForgeCore PROPERTIES
     AUTOUIC OFF
 )
 
-qt_add_executable(${PROJECT_NAME} src/main.cpp)
+qt_add_executable(${PROJECT_NAME}
+    src/main.cpp
+    src/ui/file_panel.cpp
+    src/ui/mainwindow.cpp
+)
 target_link_libraries(${PROJECT_NAME} PRIVATE Qt6::Core Qt6::Widgets FileForgeCore)
 # Parse sources as UTF-8 on MSVC.
 target_compile_options(${PROJECT_NAME} PRIVATE

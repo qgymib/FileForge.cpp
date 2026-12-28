@@ -1,10 +1,11 @@
 #include <QApplication>
-#include <QMainWindow>
+
+#include "ui/mainwindow.hpp"
 
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
 
-    QMainWindow window;
+    MainWindow window;
     window.show();
 
     return QApplication::exec();
