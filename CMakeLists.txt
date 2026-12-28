@@ -10,11 +10,29 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(Qt6 COMPONENTS Core Widgets REQUIRED)
 qt_standard_project_setup()
 
+add_library(FileForgeCore STATIC
+    src/vfs/url.cpp
+    src/vfs/registry.cpp
+    src/vfs/windows/local_windows_filesystem.cpp
+)
+target_include_directories(FileForgeCore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+# Parse sources as UTF-8 on MSVC.
+target_compile_options(FileForgeCore PRIVATE
+    $<$<CXX_COMPILER_ID:MSVC,Clang>:/utf-8>
+)
+set_target_properties(FileForgeCore PROPERTIES
+    AUTOMOC OFF
+    AUTORCC OFF
+    AUTOUIC OFF
+)
+
 qt_add_executable(${PROJECT_NAME} src/main.cpp)
-target_link_libraries(${PROJECT_NAME} PRIVATE Qt6::Core Qt6::Widgets)
+target_link_libraries(${PROJECT_NAME} PRIVATE Qt6::Core Qt6::Widgets FileForgeCore)
+# Parse sources as UTF-8 on MSVC.
+target_compile_options(${PROJECT_NAME} PRIVATE
+    $<$<CXX_COMPILER_ID:MSVC,Clang>:/utf-8>
+)
 set_target_properties(${PROJECT_NAME} PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY_DEBUG ${CMAKE_INSTALL_PREFIX}
-    RUNTIME_OUTPUT_DIRECTORY_RELEASE ${CMAKE_INSTALL_PREFIX}
     WIN32_EXECUTABLE ON
     MACOSX_BUNDLE ON
 )

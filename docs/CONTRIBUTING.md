@@ -18,6 +18,20 @@ git config commit.template .gitmessage
 
 After this, `git commit` (without `-m`) will preload the template into your editor.
 
+## Naming Conventions
+
+The project enforces identifier naming with `readability-identifier-naming`
+(configured in `.clang-tidy`); violations fail the lint step.
+
+- **Classes, structs, type aliases, enums**: `CamelCase` (e.g. `Url`,
+  `FileSystem`, `ErrorCode`).
+- **Functions and methods**: `snake_case` (e.g. `parse`, `open_read`,
+  `set_meta`). This includes static factory functions (e.g. `Result::success`,
+  `Url::from_local_path`) and free functions.
+- **Data members**: trailing underscore (e.g. `scheme_`).
+- Local variables and parameters use `snake_case` by convention but are not
+  currently enforced by clang-tidy.
+
 ## Code Formatting and Linting
 
 The repository keeps C++ formatting and static analysis consistent with two tools:

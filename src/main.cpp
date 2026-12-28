@@ -7,5 +7,5 @@ int main(int argc, char *argv[]) {
     QMainWindow window;
     window.show();
 
-    return app.exec();
+    return QApplication::exec();
 }
